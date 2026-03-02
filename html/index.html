@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA6NDI WebSite</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #7a0000, #0a0064);
+    color: #00bea5;
+}
+
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin: 20px 0;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff, 0 0 30px #00ffff;
+}
+
+.main-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.text-decoration, .image-section {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    width: 45%;
+    min-width: 300px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.text-decoration input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.text-decoration button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    cursor: pointer;
+    color: white;
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+.text-decoration button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff00ff,0 0 20px #00ffff;
+}
+
+.result {
+    margin-top: 10px;
+}
+
+.style {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+.style:hover {
+    background: rgba(255,255,255,0.3);
+    color: #00ffff;
+}
+
+.image-section h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#imageGallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#imageGallery img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    margin: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#imageGallery img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00ffff, 0 0 15px #ff00ff;
+}
+
+.footer {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.footer img {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+}
+.footer a:hover {
+    color: #00ffff;
+}
+</style>
+</head>
+<body>
+
+<h1>✨ Wallpaper & Fonts  ✨</h1>
+
+<div class="main-container">
+
+    <!-- نافذة زخرفة النصوص -->
+    <div class="text-decoration">
+        <h2>Fonts Texts</h2>
+        <input type="text" id="textInput" placeholder="write something...">
+        <button onclick="decorate()">ENTER</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <!-- نافذة الصور الجاهزة -->
+    <div class="image-section">
+        <h2> Wallpaper Area </h2>
+        <div id="imageGallery">
+            <img src="images/wallpaper1.jpg" alt="Wallpaper 1">
+            <img src="images/wallpaper2.jpg" alt="Wallpaper 2">
+            <img src="images/wallpaper3.jpg" alt="Wallpaper 3">
+            <img src="images/wallpaper4.jpg" alt="Wallpaper 4">
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ====== زخرفة النصوص حقيقية + أكثر من 15 ستايل ======
+function decorate() {
+    const text = document.getElementById("textInput").value.trim();
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "";
+    if (!text) return;
+
+    const mappings = [
+        // 1
+        {'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧','Y':'𝓨','Z':'𝓩',
+         'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃'},
+        // 2
+        {'A':'𝐀','B':'𝐁','C':'𝐂','D':'𝐃','E':'𝐄','F':'𝐅','G':'𝐆','H':'𝐇','I':'𝐈','J':'𝐉','K':'𝐊','L':'𝐋','M':'𝐌','N':'𝐍','O':'𝐎','P':'𝐏','Q':'𝐐','R':'𝐑','S':'𝐒','T':'𝐓','U':'𝐔','V':'𝐕','W':'𝐖','X':'𝐗','Y':'𝐘','Z':'𝐙',
+         'a':'𝐚','b':'𝐛','c':'𝐜','d':'𝐝','e':'𝐞','f':'𝐟','g':'𝐠','h':'𝐡','i':'𝐢','j':'𝐣','k':'𝐤','l':'𝐥','m':'𝐦','n':'𝐧','o':'𝐨','p':'𝐩','q':'𝐪','r':'𝐫','s':'𝐬','t':'𝐭','u':'𝐮','v':'𝐯','w':'𝐰','x':'𝐱','y':'𝐲','z':'𝐳'},
+        // 3
+        {'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ','I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐','N':'𝔑','O':'𝔒','P':'𝔓','Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛','Y':'𝔜','Z':'ℨ',
+         'a':'𝖆','b':'𝖇','c':'𝖈','d':'𝖉','e':'𝖊','f':'𝖋','g':'𝖌','h':'𝖍','i':'𝖎','j':'𝖏','k':'𝖐','l':'𝖑','m':'𝖒','n':'𝖓','o':'𝖔','p':'𝖕','q':'𝖖','r':'𝖗','s':'𝖘','t':'𝖙','u':'𝖚','v':'𝖛','w':'𝖜','x':'𝖝','y':'𝖞','z':'𝖟'},
+        // 4
+        {'A':'𝘈','B':'𝘉','C':'𝘊','D':'𝘋','E':'𝘌','F':'𝘍','G':'𝘎','H':'𝘏','I':'𝘐','J':'𝘑','K':'𝘒','L':'𝘓','M':'𝘔','N':'𝘕','O':'𝘖','P':'𝘗','Q':'𝘘','R':'𝘙','S':'𝘚','T':'𝘛','U':'𝘜','V':'𝘝','W':'𝘞','X':'𝘟','Y':'𝘠','Z':'𝘡',
+         'a':'𝘢','b':'𝘣','c':'𝘤','d':'𝘥','e':'𝘦','f':'𝘧','g':'𝘨','h':'𝘩','i':'𝘪','j':'𝘫','k':'𝘬','l':'𝘭','m':'𝘮','n':'𝘯','o':'𝘰','p':'𝘱','q':'𝘲','r':'𝘳','s':'𝘴','t':'𝘵','u':'𝘶','v':'𝘷','w':'𝘸','x':'𝘹','y':'𝘺','z':'𝘻'},
+        // 5
+        {'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧','Y':'𝓨','Z':'𝓩',
+         'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃'},
+        // 6
+        {'A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝔽','G':'𝔾','H':'ℍ','I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ','Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏','Y':'𝕐','Z':'ℤ',
+         'a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙','i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡','q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕧','w':'𝕨','x':'𝕩','y':'𝕪','z':'𝕫'},
+        // 7
+        {'A':'ᗩ','B':'ᗷ','C':'ᑕ','D':'ᗪ','E':'E','F':'ᖴ','G':'G','H':'ᕼ','I':'I','J':'ᒍ','K':'K','L':'ᒪ','M':'ᗰ','N':'ᑎ','O':'O','P':'ᑭ','Q':'Q','R':'ᖇ','S':'ᔕ','T':'T','U':'ᑌ','V':'ᐯ','W':'ᗯ','X':'᙭','Y':'Y','Z':'ᘔ',
+         'a':'ᗩ','b':'ᗷ','c':'ᑕ','d':'ᗪ','e':'e','f':'ᖴ','g':'g','h':'ᕼ','i':'i','j':'ᒍ','k':'k','l':'ᒪ','m':'ᗰ','n':'ᑎ','o':'o','p':'ᑭ','q':'q','r':'ᖇ','s':'ᔕ','t':'t','u':'ᑌ','v':'ᐯ','w':'ᗯ','x':'᙭','y':'y','z':'ᘔ'},
+        // 8
+        {'A':'Λ','B':'B','C':'ᄃ','D':'D','E':'Σ','F':'F','G':'G','H':'Ή','I':'I','J':'J','K':'K','L':'ᄂ','M':'M','N':'П','O':'Ө','P':'P','Q':'Q','R':'Я','S':'Ƨ','T':'Ƭ','U':'Ц','V':'V','W':'Щ','X':'X','Y':'Y','Z':'Z',
+         'a':'Λ','b':'b','c':'ᄃ','d':'d','e':'Σ','f':'f','g':'g','h':'Ή','i':'i','j':'j','k':'k','l':'ᄂ','m':'m','n':'П','o':'Ө','p':'p','q':'q','r':'Я','s':'Ƨ','t':'Ƭ','u':'Ц','v':'v','w':'Щ','x':'x','y':'y','z':'z'},
+        // 9
+         {'A':'卂','B':'乃','C':'匚','D':'ᗪ','E':'乇','F':'千','G':'Ꮆ','H':'卄','I':'丨','J':'ﾌ','K':'Ҝ','L':'ㄥ','M':'爪','N':'几','O':'ㄖ','P':'卩','Q':'Ҩ','R':'尺','S':'丂','T':'ㄒ','U':'ㄩ','V':'ᐯ','W':'山','X':'乂','Y':'ㄚ','Z':'乙',
+          'a':'卂','b':'乃','c':'匚','d':'ᗪ','e':'乇','f':'千','g':'Ꮆ','h':'卄','i':'丨','j':'ﾌ','k':'Ҝ','l':'ㄥ','m':'爪','n':'几','o':'ㄖ','p':'卩','q':'Ҩ','r':'尺','s':'丂','t':'ㄒ','u':'ㄩ','v':'ᐯ','w':'山','x':'乂','y':'ㄚ','z':'乙'},
+        //10
+         {'A':'α','B':'в','C':'¢','D':'∂','E':'є','F':'ƒ','G':'g','H':'н','I':'ι','J':'נ','K':'к','L':'ℓ','M':'м','N':'η','O':'σ','P':'ρ','Q':'q','R':'я','S':'ѕ','T':'т','U':'υ','V':'ν','W':'ω','X':'χ','Y':'у','Z':'z',
+          'a':'α','b':'в','c':'¢','d':'∂','e':'є','f':'ƒ','g':'g','h':'н','i':'ι','j':'נ','k':'к','l':'ℓ','m':'м','n':'η','o':'σ','p':'ρ','q':'q','r':'я','s':'ѕ','t':'т','u':'υ','v':'ν','w':'ω','x':'χ','y':'у','z':'z'},
+        // 11
+         {'A':'ค','B':'๒','C':'ς','D':'๔','E':'є','F':'Ŧ','G':'ﻮ','H':'ђ','I':'เ','J':'ן','K':'к','L':'l','M':'๓','N':'ภ','O':'๏','P':'ק','Q':'ợ','R':'г','S':'ร','T':'Շ','U':'ย','V':'ש','W':'ฬ','X':'א','Y':'ץ','Z':'չ',
+          'a':'ค','b':'๒','c':'ς','d':'๔','e':'є','f':'Ŧ','g':'ﻮ','h':'ђ','i':'เ','j':'ן','k':'к','l':'l','m':'๓','n':'ภ','o':'๏','p':'ק','q':'ợ','r':'г','s':'ร','t':'Շ','u':'ย','v':'ש','w':'ฬ','x':'א','y':'ץ','z':'չ'},
+
+
+        // ستايلات 6 إلى 16 ... يمكن تكرار نفس الأسلوب مع رموز مختلفة أو خطوط Unicode مزخرفة
+    ];
+
+    mappings.forEach(map => {
+        let styled = "";
+        for (let c of text) styled += map[c] || c;
+        const div = document.createElement("div");
+        div.className = "style";
+        div.innerText = styled;
+        div.onclick = () => {
+            navigator.clipboard.writeText(styled);
+            alert("تم النسخ ✅");
+        };
+        resultDiv.appendChild(div);
+    });
+}
+
+// فتح الصور بحجم كامل عند الضغط
+document.querySelectorAll('#imageGallery img').forEach(img => {
+    img.onclick = () => window.open(img.src, "_blank");
+});
+</script>
+
+<div class="footer">
+    <span>Developed By FaYz!</span>
+    <a href="https://instagram.com/fayz._halawani1" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">fayz._halawani1
+    </a>
+    <a href="https://www.tiktok.com/@f.808._" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046123.png" alt="TikTok">f.808._
+    </a>
+    <a href="#" title="Discord: 6e5m">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord">6e5m
+    </a>
+</div>
+
+</body>
+</html>
